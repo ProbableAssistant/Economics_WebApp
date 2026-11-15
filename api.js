@@ -216,14 +216,27 @@ const iso_translator = {
     Zambia:'ZMB',
     Zimbabwe:'ZWE',
     Kosovo:'XKX',
-    ChannelIslands:'CHI'
+    ChannelIslands:'CHI',
+    SanMarino:'SMR'
 }
 
+const stat_translator = {
+    Population: 'WB_WDI_SP_POP_TOTL',
+    LifeExpectancy: 'WB_WDI_SP_DYN_LE00_IN',
+    GDP: 'WB_WDI_NY_GDP_MKTP_CD',
+    Inflation: 'WB_WDI_FP_CPI_TOTL_ZG',
+    Electricity: 'WB_WDI_EG_ELC_ACCS_ZS',
+    EmissionsPerCapita: 'WB_WDI_EN_GHG_CO2_PC_CE_AR5',
+    Internet: 'WB_WDI_IT_NET_USER_ZS',
+    DebtPercentage: 'WB_WDI_GC_DOD_TOTL_GD_ZS',
+    DebtPercent: 'WB_WDI_GC_DOD_TOTL_GD_ZS',
+    Unemployment: 'WB_WDI_SL_UEM_TOTL_ZS'
+}
 async function Population_API() {
     
     const filters = new URLSearchParams({
         DATABASE_ID: 'WB_WDI',
-        INDICATOR: 'WB_WDI_SP_POP_TOTL',
+        INDICATOR: stat_translator[document.getElementById('stat').value],
         REF_AREA: iso_translator[document.getElementById('country').value]
         
     });
@@ -250,7 +263,7 @@ async function Population_API() {
             data: {
                 labels: [data[0].TIME_PERIOD, data[1].TIME_PERIOD,data[2].TIME_PERIOD,data[3].TIME_PERIOD,data[4].TIME_PERIOD,data[5].TIME_PERIOD,data[6].TIME_PERIOD,data[7].TIME_PERIOD,data[8].TIME_PERIOD,data[9].TIME_PERIOD],
                 datasets: [{
-                    label: document.getElementById('country').value + "'s population", 
+                    label: document.getElementById('country').value + "'s " + document.getElementById('stat').value, 
                     data: [data[0].OBS_VALUE,data[1].OBS_VALUE,data[2].OBS_VALUE,data[3].OBS_VALUE,data[4].OBS_VALUE,data[5].OBS_VALUE,data[6].OBS_VALUE,data[7].OBS_VALUE,data[8].OBS_VALUE,data[9].OBS_VALUE],
                     borderWidth: 1
                 }]

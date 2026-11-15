@@ -7,7 +7,7 @@ echo "ed,123" >> LogIn_Information.csv
 
 touch chart.js
 
-
+mkdir Images
 
 echo "done"
 
