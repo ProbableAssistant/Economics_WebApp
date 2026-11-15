@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trend Page</title>
+    <script src="chart.js" defer></script>
+    <script src="api.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="sidetext">
+    <h1>Country</h1>
+    <input type="text" id="country">
+    <h2>Stat</h2>
+    <input type="text" id="stat">
+    <button onclick="Population_API()" >Click to test api</button>
+    <erorr id="iserror"></erorr>
+    </div>
+    <div id="charter">
+        <canvas id="test_graph"></canvas>
+    </div>
+</body>
+</html>
