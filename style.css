@@ -1,0 +1,8 @@
+charter {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 16/9;
+    height: 100%;
+    max-height: 500px;
+}

@@ -1,43 +1,267 @@
-async function test() {
+const iso_translator = {
+    Aruba: 'ABW',
+    Afghanistan: 'AFG',
+    Angola: 'AGO',
+    Albania: 'ALB',
+    Andorra: 'AND',
+    UnitedArabEmirates: 'ARE',
+    Argentina: 'ARG',
+    Armenia: 'ARM',
+    AmericanSamoa: 'ASM',
+    AntiguaAndBarbuda: 'ATG',
+    Australia: 'AUS',
+    Austria:'AUT',
+    Azerbaijan:'AZE',
+    Burundi:'BDI',
+    Belgium:'BEL',
+    Benin:'BEN',
+    BurkinaFaso:'BFA',
+    Bangladesh:'BGD',
+    Bulgaria:'BGR',
+    Bahrain:'BHR',
+    Bahamas:'BHS',
+    BosniaAndHerzegovina:'BIH',
+    Belarus:'BLR',
+    Belize:'BLZ',
+    Bermuda:'BMU',
+    Bolivia:'BOL',
+    Brazil:'BRA',
+    Barbados:'BRB',
+    Brunei:'BRN',
+    Bhutan:'BTN',
+    Botswana:'BWA',
+    CentralAfricanRepublic:'CAF',
+    Canada:'CAN',
+    Switzerland:'CHE',
+    Chile:'CHL',
+    China:'CHN',
+    CoteDivoire:'CIV',
+    Cameroon:'CMR',
+    DRC:'COD',
+    RC:'COG',
+    Columbia:'COL',
+    Comoros:'COM',
+    CaboVerde:'CPV',
+    CostaRica:'CRI',
+    Cuba:'CUB',
+    Curacao:'CUW',
+    CaymanIslands:'CYM',
+    Cyprus:'CYP',
+    Czechia:'CZE',
+    Germany:'DEU',
+    Djibouti:'DJI',
+    Dominica:'DMA',
+    Denmark:'DNK',
+    DominicanRepublic:'DOM',
+    Algeria:'DZA',
+    Ecuador:'ECU',
+    Egypt:'EGY',
+    Eritrea:'ERI',
+    Spain:'ESP',
+    Estonia:'EST',
+    Ethiopia:'ETH',
+    Finland:'FIN',
+    Fiji:'FJI',
+    France:'FRA',
+    FaroeIslands:'FRO',
+    Micronesia:'FSM',
+    Gabon:'GAB',
+    UnitedKingdom:'GBR',
+    Georgia:'GEO',
+    Ghana:'GHA',
+    Gibraltar:'GIB',
+    Guinea:'GIN',
+    Gambia:'GMB',
+    GuineaBissau:'GNB',
+    EquatorialGuinea:'GNQ',
+    Greece:'GRC',
+    Grenada:'GRD',
+    Greenland:'GRL',
+    Guatemala:'GTM',
+    Guam:'GUM',
+    Guyana:'GUY',
+    HongKong:'HKG',
+    Honduras:'HND',
+    Croatia:'HRV',
+    Haiti:'HTI',
+    Hungary:'HUN',
+    Indonesia:'IDN',
+    IsleOfMan:'IMN',
+    India:'IND',
+    Ireland:'IRL',
+    Iran:'IRN',
+    Iraq:'IRQ',
+    Iceland:'ISL',
+    Israel:'ISR',
+    Italy:'ITA',
+    Jamaica:'JAM',
+    Jordan:'JOR',
+    Japan:'JPN',
+    Kazakhstan:'KAZ',
+    Kenya:'JEN',
+    Kyrgyzstan:'KGZ',
+    Cambodia:'KHM',
+    Kiribati:'KIR',
+    SaintKittsAndNevis:'KNA',
+    SouthKorea:'KOR',
+    Kuwait:'KWT',
+    Loas:'LAO',
+    Lebanon:'LBN',
+    Liberia:'LBR',
+    Libya:'LBY',
+    SaintLucia:'LCA',
+    Liechtenstein:'LIE',
+    SriLanka:'LKA',
+    Lesotho:'LSO',
+    Lithuania:'LTU',
+    Luxembourg:'LUX',
+    Latvia:'LVA',
+    Macao:'MAC',
+    FrenchSaintMartin:'MAF',
+    Morocco:'MAR',
+    Monaco:'MCO',
+    Moldova:'MDA',
+    Madagascar:'MDG',
+    Maldives:'MDV',
+    Mexico:'MEX',
+    MarshallIslands:'MHL',
+    NorthMacedonia:'MKD',
+    Mali:'MLI',
+    Malta:'MLT',
+    Myanmar:'MMR',
+    Montenegro:'MNE',
+    Mongolia:'MNG',
+    NorthernMarianaIslands:'MNP',
+    Mozambique:'MOZ',
+    Mauritania:'MRT',
+    Mauritius:'MUS',
+    Malawi:'MWI',
+    Malaysia:'MYS',
+    Namibia:'NAM',
+    NewCaledonia:'NCL',
+    Niger:'NER',
+    Nigeria:'NGA',
+    Nicaragua:'NIC',
+    Netherlands:'NLD',
+    Norway:'NOR',
+    Nepal:'NPL',
+    Nauru:'NRU',
+    NewZealand:'NZL',
+    Oman:'OMN',
+    Pakistan:'PAK',
+    Panama:'PAN',
+    Peru:'PER',
+    Philippines:'PHL',
+    Palau:'PLW',
+    PapuaNewGuinea:'PNG',
+    Poland:'POL',
+    PuertoRico:'PRI',
+    NorthKorea:'PRK',
+    Portugal:'PRT',
+    Paraguay:'PRY',
+    Palestine:'PSE',
+    FrenchPolynesia:'PYF',
+    Qatar:'QAT',
+    Romania:'ROU',
+    Russia:'RUS',
+    Rwanda:'RWA',
+    SaudiArabia:'SAU',
+    Sudan:'SUD',
+    Senegal:'Sen',
+    Singapore:'SGP',
+    SolomonIslands:'SLB',
+    SierraLeone:'SLE',
+    ElSalvador:'SLV',
+    SanMarino:'SMR',
+    Somalia:'SOM',
+    Serbia:'SRB',
+    SouthSudan:'SSD',
+    SaoTomeAndPrincipe:'STP',
+    Suriname:'SUR',
+    Slovakia:'SVK',
+    Slovenia:'SVN',
+    Sweden:'SWE',
+    Eswatini:'SWZ',
+    DutchSaintMartin:'SXM',
+    Seychelles:'SYC',
+    Syria:'SYR',
+    TurksAndCaicosIslands:'TCA',
+    Chad:'TCD',
+    Togo:'TGO',
+    Thailand:'THA',
+    Tajikistan:'TJK',
+    Turkmenistan:'TKM',
+    TimorLeste:'TLS',
+    Tonga:'TON',
+    TrinidadAndTobago:'TTO',
+    Tunisia:'TUN',
+    Turkiye:'TUR',
+    Tuvalu:'TUV',
+    Taiwan:'TWN',
+    Tanzania:'TZA',
+    Uganda:'UGA',
+    Ukraine:'UKR',
+    Uruguay:'URY',
+    UnitedStates:'USA',
+    Uzbekistan:'UZB',
+    SaintVincentAndTheGrenadines:'VCT',
+    Venezuela:'VEN',
+    BritishVirginIslands:'VGB',
+    USVirginIslands:'VIR',
+    Vietnam:'VNM',
+    Vanuatu:'VUT',
+    Samoa:'WSM',
+    Yemen:'YEM',
+    SouthAfrica:'ZAF',
+    Zambia:'ZMB',
+    Zimbabwe:'ZWE',
+    Kosovo:'XKX',
+    ChannelIslands:'CHI'
+}
+
+async function Population_API() {
     
     const filters = new URLSearchParams({
         DATABASE_ID: 'WB_WDI',
         INDICATOR: 'WB_WDI_SP_POP_TOTL',
-        REF_AREA: document.getElementById('country').value,
+        REF_AREA: iso_translator[document.getElementById('country').value]
         
     });
-    const url = `https://data360api.worldbank.org/data360/data?${filters}`
-    const response = await fetch(url);
-    const { value } = await response.json();
-    const data = value
-    .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-    .slice(-10);
-    let value_chart;
-    for (let i = 0; i<5; i++) {
-    console.log(data[i].OBS_VALUE);
-    }
-    
-    const existing_chart = Chart.getChart('test_graph');
-    if (existing_chart) {
-        existing_chart.destroy();
-    }
-    const html_chart = document.getElementById('test_graph');
-    
-    value_chart = new Chart(html_chart, {
-        type: 'line',
-        data: {
-            labels: [data[0].TIME_PERIOD, data[1].TIME_PERIOD,data[2].TIME_PERIOD,data[3].TIME_PERIOD,data[4].TIME_PERIOD,data[5].TIME_PERIOD,data[6].TIME_PERIOD,data[7].TIME_PERIOD,data[8].TIME_PERIOD,data[9].TIME_PERIOD],
-            datasets: [{
-                label: 'Australian Population',
-                data: [data[0].OBS_VALUE,data[1].OBS_VALUE,data[2].OBS_VALUE,data[3].OBS_VALUE,data[4].OBS_VALUE,data[5].OBS_VALUE,data[6].OBS_VALUE,data[7].OBS_VALUE,data[8].OBS_VALUE,data[9].OBS_VALUE],
-                borderWidth: 1
-            }]
-        },
-        options: {
-            scales: {
-                y: { beginAtZero: true}
-            }
+    if (document.getElementById('country').value in  iso_translator) {
+        document.getElementById('iserror').textContent = '';
+        const url = `https://data360api.worldbank.org/data360/data?${filters}`
+        const response = await fetch(url);
+        const { value } = await response.json();
+        const data = value
+        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+        .slice(-10);
+        for (let i = 0; i<5; i++) {
+        console.log(data[i].OBS_VALUE);
         }
-    });
+        let value_chart;
+        const existing_chart = Chart.getChart('test_graph');
+        if (existing_chart) {
+            existing_chart.destroy();
+        }
+        const html_chart = document.getElementById('test_graph');
+        
+        value_chart = new Chart(html_chart, {
+            type: 'line',
+            data: {
+                labels: [data[0].TIME_PERIOD, data[1].TIME_PERIOD,data[2].TIME_PERIOD,data[3].TIME_PERIOD,data[4].TIME_PERIOD,data[5].TIME_PERIOD,data[6].TIME_PERIOD,data[7].TIME_PERIOD,data[8].TIME_PERIOD,data[9].TIME_PERIOD],
+                datasets: [{
+                    label: document.getElementById('country').value + "'s population", 
+                    data: [data[0].OBS_VALUE,data[1].OBS_VALUE,data[2].OBS_VALUE,data[3].OBS_VALUE,data[4].OBS_VALUE,data[5].OBS_VALUE,data[6].OBS_VALUE,data[7].OBS_VALUE,data[8].OBS_VALUE,data[9].OBS_VALUE],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true}
+                }
+            }
+        });
+} else {
+    document.getElementById('iserror').textContent = 'Invalid Input';
+}
 }   
-
