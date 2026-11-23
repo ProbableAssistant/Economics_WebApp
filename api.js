@@ -248,9 +248,9 @@ async function Population_API() {
         const data = value
         .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
         .slice(-10);
-        for (let i = 0; i<5; i++) {
-        console.log(data[i].OBS_VALUE);
-        }
+        //for (let i = 0; i<5; i++) {
+        //console.log(data[i].OBS_VALUE);
+       // }
         let value_chart;
         const existing_chart = Chart.getChart('test_graph');
         if (existing_chart) {
