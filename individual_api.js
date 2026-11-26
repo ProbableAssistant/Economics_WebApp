@@ -237,9 +237,7 @@ function filter(indicator,country) {
     })
     return filters
 }
-async function test() {
-        //For Population
-        
+async function test() {      
         let filters = filter('population', document.getElementById('individualcountry').value);
         let url = `https://data360api.worldbank.org/data360/data?${filters}`;
         let response = await fetch(url);
@@ -249,7 +247,6 @@ async function test() {
         .slice(-1);
         document.getElementById('population').textContent = data[0].OBS_VALUE
 
-        // For GDP
         filters = filter('gdp', document.getElementById('individualcountry').value);
         url = `https://data360api.worldbank.org/data360/data?${filters}`
         response = await fetch(url);
@@ -258,5 +255,22 @@ async function test() {
         .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
         .slice(-1);
         document.getElementById('gdp').textContent = data1[0].OBS_VALUE
+        
+        filters = filter('inflation', document.getElementById('individualcountry').value);
+        url = `https://data360api.worldbank.org/data360/data?${filters}`
+        response = await fetch(url);
+        let { value: value2 } = await response.json();
+        let data2 = value2
+        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+        .slice(-1);
+        document.getElementById('inflation').textContent = data2[0].OBS_VALUE
 
+        filters = filter('lifeexpectancy', document.getElementById('individualcountry').value);
+        url = `https://data360api.worldbank.org/data360/data?${filters}`
+        response = await fetch(url);
+        let { value: value3 } = await response.json();
+        let data3 = value3
+        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+        .slice(-1);
+        document.getElementById('lifeexpectancy').textContent = data3[0].OBS_VALUE
 }
