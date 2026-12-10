@@ -230,7 +230,27 @@ const stat_translator = {
     Internet: 'WB_WDI_IT_NET_USER_ZS',
     DebtPercentage: 'WB_WDI_GC_DOD_TOTL_GD_ZS',
     DebtPercent: 'WB_WDI_GC_DOD_TOTL_GD_ZS',
-    Unemployment: 'WB_WDI_SL_UEM_TOTL_ZS'
+    Unemployment: 'WB_WDI_SL_UEM_TOTL_ZS',
+    GDPRate: 'WB_WDI_NY_GDP_MKTP_KD_ZG',
+    PopulationGrowthRate: 'WB_WDI_SP_POP_GROW',
+    GDPPerCapita: 'WB_WDI_NY_GDP_PCAP_CD',
+    LiteracyRate: 'WB_WDI_SE_ADT_LITR_ZS',
+    InfantMortalityRate: 'WB_WDI_SP_DYN_IMRT_IN',
+    UrbanPopulationPercent: 'WB_WDI_SP_URB_TOTL_IN_ZS',
+    LabourForceParticipationRate: 'WB_WDI_SL_TLF_CACT_ZS',
+    EnergyUsePerCapita: 'WB_WDI_EG_USE_PCAP_KG_OE',
+    CorruptionRate: 'WB_WDI_CC_EST',
+    FertilityRate: 'WB_WDI_SP_DYN_TFRT_IN',
+    TotalReserves: 'WB_WDI_FI_RES_TOTL_CD',
+    Exports: 'WB_WDI_NE_EXP_GNFS_CD',
+    Imports: 'WB_WDI_NE_IMP_GNFS_CD',
+    GNI: 'WB_WDI_NY_GNP_MKTP_CD',
+    GNIPerCapita: 'WB_WDI_NY_GNP_PCAP_CD',
+    SavingsPercent: 'WB_WDI_NY_GNS_ICTR_ZS',
+    InterestRate: 'WB_WDI_FR_INR_RINR',
+    SanitationRate: 'WB_WDI_SH_STA_BASS_ZS',
+    PopulationDensity: 'WB_WDI_EN_POP_DNST',
+    
 }
 async function Population_API() {
     
@@ -240,17 +260,45 @@ async function Population_API() {
         REF_AREA: iso_translator[document.getElementById('country').value]
         
     });
-    if (document.getElementById('country').value in  iso_translator) {
+    if ((document.getElementById('country').value in  iso_translator) && (document.getElementById('stat').value in stat_translator))  {
         document.getElementById('iserror').textContent = '';
         const url = `https://data360api.worldbank.org/data360/data?${filters}`
         const response = await fetch(url);
         const { value } = await response.json();
-        const data = value
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-10);
+        let data;
+        if (document.getElementById('stat').value === 'GDPRate') {
+            data=value
+            .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+            .slice(-11);
+            /*
+            let previousdata;
+            let rate;
+            for (let i = 0; i<11; i++) {
+            if (previousdata) {
+                rate = ((data[i].OBS_VALUE -previousdata)/previousdata)*100;
+                previousdata = data[i].OBS_VALUE;
+                data[i].OBS_VALUE = rate;
+                console.log(previousdata);
+            }else{
+                previousdata = data[i].OBS_VALUE;
+                console.log(previousdata + 'yay');
+            }
+            }
+            data.shift();
+            */
+        } else {
+            data = value
+            .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+            .slice(-10);
+        }
+        
+        
         //for (let i = 0; i<5; i++) {
         //console.log(data[i].OBS_VALUE);
        // }
+        data = value
+        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+        .slice(-10);
         let value_chart;
         const existing_chart = Chart.getChart('test_graph');
         if (existing_chart) {

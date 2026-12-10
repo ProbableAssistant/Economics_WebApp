@@ -3,10 +3,35 @@ async function individual_country() {
 }
 function filter(indicator,country) {
     const indicators = {
-        population: 'WB_WDI_SP_POP_TOTL',
-        gdp: 'WB_WDI_NY_GDP_MKTP_CD',
-        lifeexpectancy: 'WB_WDI_SP_DYN_LE00_IN',
-        inflation: 'WB_WDI_FP_CPI_TOTL_ZG'
+    Population: 'WB_WDI_SP_POP_TOTL',
+    LifeExpectancy: 'WB_WDI_SP_DYN_LE00_IN',
+    GDP: 'WB_WDI_NY_GDP_MKTP_CD',
+    Inflation: 'WB_WDI_FP_CPI_TOTL_ZG',
+    Electricity: 'WB_WDI_EG_ELC_ACCS_ZS',
+    EmissionsPerCapita: 'WB_WDI_EN_GHG_CO2_PC_CE_AR5',
+    Internet: 'WB_WDI_IT_NET_USER_ZS',
+    DebtPercentage: 'WB_WDI_GC_DOD_TOTL_GD_ZS',
+    DebtPercent: 'WB_WDI_GC_DOD_TOTL_GD_ZS',
+    Unemployment: 'WB_WDI_SL_UEM_TOTL_ZS',
+    GDPRate: 'WB_WDI_NY_GDP_MKTP_KD_ZG',
+    PopulationGrowthRate: 'WB_WDI_SP_POP_GROW',
+    GDPPerCapita: 'WB_WDI_NY_GDP_PCAP_CD',
+    LiteracyRate: 'WB_WDI_SE_ADT_LITR_ZS',
+    InfantMortalityRate: 'WB_WDI_SP_DYN_IMRT_IN',
+    UrbanPopulationPercent: 'WB_WDI_SP_URB_TOTL_IN_ZS',
+    LabourForceParticipationRate: 'WB_WDI_SL_TLF_CACT_ZS',
+    EnergyUsePerCapita: 'WB_WDI_EG_USE_PCAP_KG_OE',
+    CorruptionRate: 'WB_WDI_CC_EST',
+    FertilityRate: 'WB_WDI_SP_DYN_TFRT_IN',
+    TotalReserves: 'WB_WDI_FI_RES_TOTL_CD',
+    Exports: 'WB_WDI_NE_EXP_GNFS_CD',
+    Imports: 'WB_WDI_NE_IMP_GNFS_CD',
+    GNI: 'WB_WDI_NY_GNP_MKTP_CD',
+    GNIPerCapita: 'WB_WDI_NY_GNP_PCAP_CD',
+    SavingsPercent: 'WB_WDI_NY_GNS_ICTR_ZS',
+    InterestRate: 'WB_WDI_FR_INR_RINR',
+    SanitationRate: 'WB_WDI_SH_STA_BASS_ZS',
+    PopulationDensity: 'WB_WDI_EN_POP_DNST',
     }
     const countries = {
         Aruba: 'ABW',
@@ -229,13 +254,13 @@ function filter(indicator,country) {
         ChannelIslands:'CHI',
         SanMarino:'SMR'
     }
-    const filters = new URLSearchParams({
+    const returner = new URLSearchParams({
         DATABASE_ID: 'WB_WDI',
         INDICATOR: indicators[indicator],
         REF_AREA: countries[country],
         
     })
-    return filters
+    return returner
 }
 async function test() {      
         let filters = filter('population', document.getElementById('individualcountry').value);
@@ -245,7 +270,7 @@ async function test() {
         let data = value
         .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
         .slice(-1);
-        document.getElementById('population').textContent = data[0].OBS_VALUE
+        document.getElementById('Population').textContent = data[0].OBS_VALUE
 
         filters = filter('gdp', document.getElementById('individualcountry').value);
         url = `https://data360api.worldbank.org/data360/data?${filters}`
@@ -254,7 +279,7 @@ async function test() {
         let data1 = value1
         .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
         .slice(-1);
-        document.getElementById('gdp').textContent = data1[0].OBS_VALUE
+        document.getElementById('LifeExpectancy').textContent = data1[0].OBS_VALUE
         
         filters = filter('inflation', document.getElementById('individualcountry').value);
         url = `https://data360api.worldbank.org/data360/data?${filters}`
@@ -273,4 +298,13 @@ async function test() {
         .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
         .slice(-1);
         document.getElementById('lifeexpectancy').textContent = data3[0].OBS_VALUE
+
+        filters = filter('gdp', document.getElementById('individualcountry').value);
+        url = `https://data360api.worldbank.org/data360/data?${filters}`
+        response = await fetch(url);
+        let { value: value4 } = await response.json();
+        let data4 = value1
+        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+        .slice(-1);
+        document.getElementById('gdp').textContent = data1[0].OBS_VALUE
 }
