@@ -98,14 +98,14 @@ const iso_translator = {
     Jordan:'JOR',
     Japan:'JPN',
     Kazakhstan:'KAZ',
-    Kenya:'JEN',
+    Kenya:'KEN',
     Kyrgyzstan:'KGZ',
     Cambodia:'KHM',
     Kiribati:'KIR',
     SaintKittsAndNevis:'KNA',
     SouthKorea:'KOR',
     Kuwait:'KWT',
-    Loas:'LAO',
+    Laos:'LAO',
     Lebanon:'LBN',
     Liberia:'LBR',
     Libya:'LBY',
@@ -167,7 +167,7 @@ const iso_translator = {
     Rwanda:'RWA',
     SaudiArabia:'SAU',
     Sudan:'SUD',
-    Senegal:'Sen',
+    Senegal:'SEN',
     Singapore:'SGP',
     SolomonIslands:'SLB',
     SierraLeone:'SLE',
@@ -217,7 +217,6 @@ const iso_translator = {
     Zimbabwe:'ZWE',
     Kosovo:'XKX',
     ChannelIslands:'CHI',
-    SanMarino:'SMR'
 }
 
 const stat_translator = {

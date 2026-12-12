@@ -1,21 +1,271 @@
-const fs = require('fs');
+import { setTimeout as sleep } from 'node:timers/promises';
+import fs from 'node:fs'
 
-const countries = ["Aruba","Afghanistan","Angola","Albania","Andorra","UnitedArabEmirates","Argentina","Armenia","AmericanSamoa","AntiguaAndBarbuda","Australia","Austria","Azerbaijan","Burundi","Belgium","Benin","BurkinaFaso","Bangladesh","Bulgaria","Bahrain","Bahamas","BosniaAndHerzegovina","Belarus","Belize","Bermuda","Bolivia","Brazil","Barbados","Brunei","Bhutan","Botswana","CentralAfricanRepublic","Canada","Switzerland","Chile","China","CoteDivoire","Cameroon","DemocraticRepublicOfTheCongo","RepublicOfTheCongo","Colombia","Comoros","CaboVerde","CostaRica","Cuba","Curacao","CaymanIslands","Cyprus","Czechia","Germany","Djibouti","Dominica","Denmark","DominicanRepublic","Algeria","Ecuador","Egypt","Eritrea","Spain","Estonia","Ethiopia","Finland","Fiji","France","FaroeIslands","Micronesia","Gabon","UnitedKingdom","Georgia","Ghana","Gibraltar","Guinea","Gambia","GuineaBissau","EquatorialGuinea","Greece","Grenada","Greenland","Guatemala","Guam","Guyana","HongKong","Honduras","Croatia","Haiti","Hungary","Indonesia","IsleOfMan","India","Ireland","Iran","Iraq","Iceland","Israel","Italy","Jamaica","Jordan","Japan","Kazakhstan","Kenya","Kyrgyzstan","Cambodia","Kiribati","SaintKittsAndNevis","SouthKorea","Kuwait","Laos","Lebanon","Liberia","Libya","SaintLucia","Liechtenstein","SriLanka","Lesotho","Lithuania","Luxembourg","Latvia","Macao","FrenchSaintMartin","Morocco","Monaco","Moldova","Madagascar","Maldives","Mexico","MarshallIslands","NorthMacedonia","Mali","Malta","Myanmar","Montenegro","Mongolia","NorthernMarianaIslands","Mozambique","Mauritania","Mauritius","Malawi","Malaysia","Namibia","NewCaledonia","Niger","Nigeria","Nicaragua","Netherlands","Norway","Nepal","Nauru","NewZealand","Oman","Pakistan","Panama","Peru","Philippines","Palau","PapuaNewGuinea","Poland","PuertoRico","NorthKorea","Portugal","Paraguay","Palestine","FrenchPolynesia","Qatar","Romania","Russia","Rwanda","SaudiArabia","Sudan","Senegal","Singapore","SolomonIslands","SierraLeone","ElSalvador","SanMarino","Somalia","Serbia","SouthSudan","SaoTomeAndPrincipe","Suriname","Slovakia","Slovenia","Sweden","Eswatini","DutchSaintMartin","Seychelles","Syria","TurksAndCaicosIslands","Chad","Togo","Thailand","Tajikistan","Turkmenistan","TimorLeste","Tonga","TrinidadAndTobago","Tunisia","Turkiye","Tuvalu","Taiwan","Tanzania","Uganda","Ukraine","Uruguay","UnitedStates","Uzbekistan","SaintVincentAndTheGrenadines","Venezuela","BritishVirginIslands","USVirginIslands","Vietnam","Vanuatu","Samoa","Yemen","SouthAfrica","Zambia","Zimbabwe","Kosovo","ChannelIslands","SanMarino"];
+const countries = ["Aruba","Afghanistan","Angola","Albania","Andorra","UnitedArabEmirates","Argentina","Armenia","AmericanSamoa","AntiguaAndBarbuda","Australia","Austria","Azerbaijan","Burundi","Belgium","Benin","BurkinaFaso","Bangladesh","Bulgaria","Bahrain","Bahamas","BosniaAndHerzegovina","Belarus","Belize","Bermuda","Bolivia","Brazil","Barbados","Brunei","Bhutan","Botswana","CentralAfricanRepublic","Canada","Switzerland","Chile","China","CoteDivoire","Cameroon","DemocraticRepublicOfTheCongo","RepublicOfTheCongo","Colombia","Comoros","CaboVerde","CostaRica","Cuba","Curacao","CaymanIslands","Cyprus","Czechia","Germany","Djibouti","Dominica","Denmark","DominicanRepublic","Algeria","Ecuador","Egypt","Eritrea","Spain","Estonia","Ethiopia","Finland","Fiji","France","FaroeIslands","Micronesia","Gabon","UnitedKingdom","Georgia","Ghana","Gibraltar","Guinea","Gambia","GuineaBissau","EquatorialGuinea","Greece","Grenada","Greenland","Guatemala","Guam","Guyana","HongKong","Honduras","Croatia","Haiti","Hungary","Indonesia","IsleOfMan","India","Ireland","Iran","Iraq","Iceland","Israel","Italy","Jamaica","Jordan","Japan","Kazakhstan","Kenya","Kyrgyzstan","Cambodia","Kiribati","SaintKittsAndNevis","SouthKorea","Kuwait","Laos","Lebanon","Liberia","Libya","SaintLucia","Liechtenstein","SriLanka","Lesotho","Lithuania","Luxembourg","Latvia","Macao","FrenchSaintMartin","Morocco","Monaco","Moldova","Madagascar","Maldives","Mexico","MarshallIslands","NorthMacedonia","Mali","Malta","Myanmar","Montenegro","Mongolia","NorthernMarianaIslands","Mozambique","Mauritania","Mauritius","Malawi","Malaysia","Namibia","NewCaledonia","Niger","Nigeria","Nicaragua","Netherlands","Norway","Nepal","Nauru","NewZealand","Oman","Pakistan","Panama","Peru","Philippines","Palau","PapuaNewGuinea","Poland","PuertoRico","NorthKorea","Portugal","Paraguay","Palestine","FrenchPolynesia","Qatar","Romania","Russia","Rwanda","SaudiArabia","Sudan","Senegal","Singapore","SolomonIslands","SierraLeone","ElSalvador","SanMarino","Somalia","Serbia","SouthSudan","SaoTomeAndPrincipe","Suriname","Slovakia","Slovenia","Sweden","Eswatini","DutchSaintMartin","Seychelles","Syria","TurksAndCaicosIslands","Chad","Togo","Thailand","Tajikistan","Turkmenistan","TimorLeste","Tonga","TrinidadAndTobago","Tunisia","Turkiye","Tuvalu","Taiwan","Tanzania","Uganda","Ukraine","Uruguay","UnitedStates","Uzbekistan","SaintVincentAndTheGrenadines","Venezuela","BritishVirginIslands","USVirginIslands","Vietnam","Vanuatu","Samoa","Yemen","SouthAfrica","Zambia","Zimbabwe","Kosovo","ChannelIslands"];
 const years = Array.from({length: 66}, (_, i) => String(1960 + i));
 
 const set = {};
-for (const country in countries) {
+for (const country of countries) {
     set[country] = {};
-    for (const year in years) {
+    for (const year of years) {
         set[country][year] = null;
     }
 }
+const iso_translator = {
+    Aruba: 'ABW',
+    Afghanistan: 'AFG',
+    Angola: 'AGO',
+    Albania: 'ALB',
+    Andorra: 'AND',
+    UnitedArabEmirates: 'ARE',
+    Argentina: 'ARG',
+    Armenia: 'ARM',
+    AmericanSamoa: 'ASM',
+    AntiguaAndBarbuda: 'ATG',
+    Australia: 'AUS',
+    Austria:'AUT',
+    Azerbaijan:'AZE',
+    Burundi:'BDI',
+    Belgium:'BEL',
+    Benin:'BEN',
+    BurkinaFaso:'BFA',
+    Bangladesh:'BGD',
+    Bulgaria:'BGR',
+    Bahrain:'BHR',
+    Bahamas:'BHS',
+    BosniaAndHerzegovina:'BIH',
+    Belarus:'BLR',
+    Belize:'BLZ',
+    Bermuda:'BMU',
+    Bolivia:'BOL',
+    Brazil:'BRA',
+    Barbados:'BRB',
+    Brunei:'BRN',
+    Bhutan:'BTN',
+    Botswana:'BWA',
+    CentralAfricanRepublic:'CAF',
+    Canada:'CAN',
+    Switzerland:'CHE',
+    Chile:'CHL',
+    China:'CHN',
+    CoteDivoire:'CIV',
+    Cameroon:'CMR',
+    DemocraticRepublicOfTheCongo:'COD',
+    RepublicOfTheCongo:'COG',
+    Colombia:'COL',
+    Comoros:'COM',
+    CaboVerde:'CPV',
+    CostaRica:'CRI',
+    Cuba:'CUB',
+    Curacao:'CUW',
+    CaymanIslands:'CYM',
+    Cyprus:'CYP',
+    Czechia:'CZE',
+    Germany:'DEU',
+    Djibouti:'DJI',
+    Dominica:'DMA',
+    Denmark:'DNK',
+    DominicanRepublic:'DOM',
+    Algeria:'DZA',
+    Ecuador:'ECU',
+    Egypt:'EGY',
+    Eritrea:'ERI',
+    Spain:'ESP',
+    Estonia:'EST',
+    Ethiopia:'ETH',
+    Finland:'FIN',
+    Fiji:'FJI',
+    France:'FRA',
+    FaroeIslands:'FRO',
+    Micronesia:'FSM',
+    Gabon:'GAB',
+    UnitedKingdom:'GBR',
+    Georgia:'GEO',
+    Ghana:'GHA',
+    Gibraltar:'GIB',
+    Guinea:'GIN',
+    Gambia:'GMB',
+    GuineaBissau:'GNB',
+    EquatorialGuinea:'GNQ',
+    Greece:'GRC',
+    Grenada:'GRD',
+    Greenland:'GRL',
+    Guatemala:'GTM',
+    Guam:'GUM',
+    Guyana:'GUY',
+    HongKong:'HKG',
+    Honduras:'HND',
+    Croatia:'HRV',
+    Haiti:'HTI',
+    Hungary:'HUN',
+    Indonesia:'IDN',
+    IsleOfMan:'IMN',
+    India:'IND',
+    Ireland:'IRL',
+    Iran:'IRN',
+    Iraq:'IRQ',
+    Iceland:'ISL',
+    Israel:'ISR',
+    Italy:'ITA',
+    Jamaica:'JAM',
+    Jordan:'JOR',
+    Japan:'JPN',
+    Kazakhstan:'KAZ',
+    Kenya:'KEN',
+    Kyrgyzstan:'KGZ',
+    Cambodia:'KHM',
+    Kiribati:'KIR',
+    SaintKittsAndNevis:'KNA',
+    SouthKorea:'KOR',
+    Kuwait:'KWT',
+    Laos:'LAO',
+    Lebanon:'LBN',
+    Liberia:'LBR',
+    Libya:'LBY',
+    SaintLucia:'LCA',
+    Liechtenstein:'LIE',
+    SriLanka:'LKA',
+    Lesotho:'LSO',
+    Lithuania:'LTU',
+    Luxembourg:'LUX',
+    Latvia:'LVA',
+    Macao:'MAC',
+    FrenchSaintMartin:'MAF',
+    Morocco:'MAR',
+    Monaco:'MCO',
+    Moldova:'MDA',
+    Madagascar:'MDG',
+    Maldives:'MDV',
+    Mexico:'MEX',
+    MarshallIslands:'MHL',
+    NorthMacedonia:'MKD',
+    Mali:'MLI',
+    Malta:'MLT',
+    Myanmar:'MMR',
+    Montenegro:'MNE',
+    Mongolia:'MNG',
+    NorthernMarianaIslands:'MNP',
+    Mozambique:'MOZ',
+    Mauritania:'MRT',
+    Mauritius:'MUS',
+    Malawi:'MWI',
+    Malaysia:'MYS',
+    Namibia:'NAM',
+    NewCaledonia:'NCL',
+    Niger:'NER',
+    Nigeria:'NGA',
+    Nicaragua:'NIC',
+    Netherlands:'NLD',
+    Norway:'NOR',
+    Nepal:'NPL',
+    Nauru:'NRU',
+    NewZealand:'NZL',
+    Oman:'OMN',
+    Pakistan:'PAK',
+    Panama:'PAN',
+    Peru:'PER',
+    Philippines:'PHL',
+    Palau:'PLW',
+    PapuaNewGuinea:'PNG',
+    Poland:'POL',
+    PuertoRico:'PRI',
+    NorthKorea:'PRK',
+    Portugal:'PRT',
+    Paraguay:'PRY',
+    Palestine:'PSE',
+    FrenchPolynesia:'PYF',
+    Qatar:'QAT',
+    Romania:'ROU',
+    Russia:'RUS',
+    Rwanda:'RWA',
+    SaudiArabia:'SAU',
+    Sudan:'SUD',
+    Senegal:'SEN',
+    Singapore:'SGP',
+    SolomonIslands:'SLB',
+    SierraLeone:'SLE',
+    ElSalvador:'SLV',
+    SanMarino:'SMR',
+    Somalia:'SOM',
+    Serbia:'SRB',
+    SouthSudan:'SSD',
+    SaoTomeAndPrincipe:'STP',
+    Suriname:'SUR',
+    Slovakia:'SVK',
+    Slovenia:'SVN',
+    Sweden:'SWE',
+    Eswatini:'SWZ',
+    DutchSaintMartin:'SXM',
+    Seychelles:'SYC',
+    Syria:'SYR',
+    TurksAndCaicosIslands:'TCA',
+    Chad:'TCD',
+    Togo:'TGO',
+    Thailand:'THA',
+    Tajikistan:'TJK',
+    Turkmenistan:'TKM',
+    TimorLeste:'TLS',
+    Tonga:'TON',
+    TrinidadAndTobago:'TTO',
+    Tunisia:'TUN',
+    Turkiye:'TUR',
+    Tuvalu:'TUV',
+    Taiwan:'TWN',
+    Tanzania:'TZA',
+    Uganda:'UGA',
+    Ukraine:'UKR',
+    Uruguay:'URY',
+    UnitedStates:'USA',
+    Uzbekistan:'UZB',
+    SaintVincentAndTheGrenadines:'VCT',
+    Venezuela:'VEN',
+    BritishVirginIslands:'VGB',
+    USVirginIslands:'VIR',
+    Vietnam:'VNM',
+    Vanuatu:'VUT',
+    Samoa:'WSM',
+    Yemen:'YEM',
+    SouthAfrica:'ZAF',
+    Zambia:'ZMB',
+    Zimbabwe:'ZWE',
+    Kosovo:'XKX',
+    ChannelIslands:'CHI',
+}
+async function downloader() {
 for (const country of countries) {
 const filters = new URLSearchParams({
     DATABASE_ID: 'WB_WDI',
-    INDICATOR: 'WB_WDI_SP_POP_TOTL',
-    REF_AREA: country
+    INDICATOR: 'WB_WDI_EN_GHG_CO2_PC_CE_AR5',
+    REF_AREA: iso_translator[country]
 })
 const response = await fetch(`https://data360api.worldbank.org/data360/data?${filters}`);
-const { value } = await response.json();
+const { value =[] } = await response.json();
+let data;
+data=value
+.sort((a,b)=> Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+
+for (const item of data) {
+    const yearvalue = item.TIME_PERIOD
+    const datavalue = item.OBS_VALUE
+
+    if (yearvalue in set[country]) {
+        set[country][yearvalue] = datavalue;
+    }
 }
+
+
+
+
+console.log('Another Country Done')
+console.log(country)
+await sleep(1800);
+}
+
+const jsonfile = JSON.stringify(set,null,2)
+fs.writeFileSync('./Data/EmissionsPerCapita_JSON.json', jsonfile)
+console.log('DONE');
+
+
+}
+
+downloader();

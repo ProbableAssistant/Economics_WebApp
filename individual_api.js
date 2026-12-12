@@ -133,14 +133,14 @@ function filter(indicator,country) {
         Jordan:'JOR',
         Japan:'JPN',
         Kazakhstan:'KAZ',
-        Kenya:'JEN',
+        Kenya:'KEN',
         Kyrgyzstan:'KGZ',
         Cambodia:'KHM',
         Kiribati:'KIR',
         SaintKittsAndNevis:'KNA',
         SouthKorea:'KOR',
         Kuwait:'KWT',
-        Loas:'LAO',
+        Laos:'LAO',
         Lebanon:'LBN',
         Liberia:'LBR',
         Libya:'LBY',
@@ -202,7 +202,7 @@ function filter(indicator,country) {
         Rwanda:'RWA',
         SaudiArabia:'SAU',
         Sudan:'SUD',
-        Senegal:'Sen',
+        Senegal:'SEN',
         Singapore:'SGP',
         SolomonIslands:'SLB',
         SierraLeone:'SLE',
@@ -252,8 +252,7 @@ function filter(indicator,country) {
         Zimbabwe:'ZWE',
         Kosovo:'XKX',
         ChannelIslands:'CHI',
-        SanMarino:'SMR'
-    }
+n    }
     const returner = new URLSearchParams({
         DATABASE_ID: 'WB_WDI',
         INDICATOR: indicators[indicator],
