@@ -263,16 +263,27 @@ function filter(indicator,country) {
     return returner
 }
 async function test() {      
-        let filters = filter('population', document.getElementById('individualcountry').value);
+        let filters = filter('Population', document.getElementById('individualcountry').value);
         let url = `https://data360api.worldbank.org/data360/data?${filters}`;
         let response = await fetch(url);
         let { value } = await response.json();
         let data = value
         .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
         .slice(-1);
-        document.getElementById('Population').textContent = data[0].OBS_VALUE
+        document.getElementById('Population').textContent = data[0].OBS_VALUE;
 
-        filters = filter('gdp', document.getElementById('individualcountry').value);
+        filters = filter('PopulationGrowthRate', document.getElementById('individualcountry').value);
+        url = `https://data360api.worldbank.org/data360/data?${filters}`
+        response = await fetch(url);
+        let { value: value10 } = await response.json();
+        let data10 = value10
+        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+        .slice(-1);
+        document.getElementById('PopulationGrowthRate').textContent = data10[0].OBS_VALUE
+        if (!document.getElementById('PopulationGrowthRate')) {
+            document.getElementById('PopulationGrowthRate').textContent = 'Unavailable'
+        }
+        filters = filter('LifeExpectancy', document.getElementById('individualcountry').value);
         url = `https://data360api.worldbank.org/data360/data?${filters}`
         response = await fetch(url);
         let { value: value1 } = await response.json();
@@ -280,31 +291,153 @@ async function test() {
         .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
         .slice(-1);
         document.getElementById('LifeExpectancy').textContent = data1[0].OBS_VALUE
-        
-        filters = filter('inflation', document.getElementById('individualcountry').value);
+        if (!document.getElementById('LifeExpectancy')) {
+            document.getElementById('LifeExpectancy').textContent = 'Unavailable'
+        }
+        filters = filter('Inflation', document.getElementById('individualcountry').value);
         url = `https://data360api.worldbank.org/data360/data?${filters}`
         response = await fetch(url);
         let { value: value2 } = await response.json();
         let data2 = value2
         .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
         .slice(-1);
-        document.getElementById('inflation').textContent = data2[0].OBS_VALUE
-
-        filters = filter('lifeexpectancy', document.getElementById('individualcountry').value);
+        document.getElementById('Inflation').textContent = data2[0].OBS_VALUE
+        if (!document.getElementById('Inflation')) {
+            document.getElementById('Inflation').textContent = 'Unavailable'
+        }
+        filters = filter('GDPRate', document.getElementById('individualcountry').value);
         url = `https://data360api.worldbank.org/data360/data?${filters}`
         response = await fetch(url);
         let { value: value3 } = await response.json();
         let data3 = value3
         .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
         .slice(-1);
-        document.getElementById('lifeexpectancy').textContent = data3[0].OBS_VALUE
-
-        filters = filter('gdp', document.getElementById('individualcountry').value);
+        document.getElementById('GDPRate').textContent = data3[0].OBS_VALUE
+        if (!document.getElementById('GDPRate')) {
+            document.getElementById('GDPRate').textContent = 'Unavailable'
+        }
+        filters = filter('GDP', document.getElementById('individualcountry').value);
         url = `https://data360api.worldbank.org/data360/data?${filters}`
         response = await fetch(url);
         let { value: value4 } = await response.json();
-        let data4 = value1
+        let data4 = value4
         .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
         .slice(-1);
-        document.getElementById('gdp').textContent = data1[0].OBS_VALUE
-}
+        document.getElementById('GDP').textContent = data4[0].OBS_VALUE
+        if (!document.getElementById('GDP')) {
+            document.getElementById('GDP').textContent = 'Unavailable'
+        }
+        filters = filter('GDPPerCapita', document.getElementById('individualcountry').value);
+        url = `https://data360api.worldbank.org/data360/data?${filters}`
+        response = await fetch(url);
+        let { value: value11 } = await response.json();
+        let data11 = value11
+        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+        .slice(-1);
+        document.getElementById('GDPPerCapita').textContent = data11[0].OBS_VALUE
+        if (!document.getElementById('GDPPerCapita')) {
+            document.getElementById('GDPPerCapita').textContent = 'Unavailable'
+        }
+        filters = filter('Electricity', document.getElementById('individualcountry').value);
+        url = `https://data360api.worldbank.org/data360/data?${filters}`
+        response = await fetch(url);
+        let { value: value5 } = await response.json();
+        let data5 = value5
+        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+        .slice(-1);
+        document.getElementById('Electricity').textContent = data5[0].OBS_VALUE
+        if (!document.getElementById('Electricity')) {
+            document.getElementById('Electricity').textContent = 'Unavailable'
+        }
+        filters = filter('EmissionsPerCapita', document.getElementById('individualcountry').value);
+        url = `https://data360api.worldbank.org/data360/data?${filters}`
+        response = await fetch(url);
+        let { value: value6 } = await response.json();
+        let data6 = value6
+        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+        .slice(-1);
+        document.getElementById('EmissionsPerCapita').textContent = data6[0].OBS_VALUE
+        if (!document.getElementById('EmmissionsPerCapita')) {
+            document.getElementById('EmissionsPerCapita').textContent = 'Unavailable'
+        }
+        filters = filter('Internet', document.getElementById('individualcountry').value);
+        url = `https://data360api.worldbank.org/data360/data?${filters}`
+        response = await fetch(url);
+        let { value: value7 } = await response.json();
+        let data7 = value7
+        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+        .slice(-1);
+        document.getElementById('Internet').textContent = data7[0].OBS_VALUE
+        if (!document.getElementById('Internet')) {
+            document.getElementById('Internet').textContent = 'Unavailable'
+        }
+        filters = filter('DebtPercent', document.getElementById('individualcountry').value);
+        url = `https://data360api.worldbank.org/data360/data?${filters}`
+        response = await fetch(url);
+        let { value: value8 } = await response.json();
+        let data8 = value8
+        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+        .slice(-1);
+        document.getElementById('DebtPercent').textContent = data8[0].OBS_VALUE
+        if (!document.getElementById('DebtPercent')) {
+            document.getElementById('DebtPercent').textContent = 'Unavailable'
+        }
+        filters = filter('Unemployment', document.getElementById('individualcountry').value);
+        url = `https://data360api.worldbank.org/data360/data?${filters}`
+        response = await fetch(url);
+        let { value: value9 } = await response.json();
+        let data9 = value9
+        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+        .slice(-1);
+        document.getElementById('Unemployment').textContent = data9[0].OBS_VALUE
+        if (!document.getElementById('Unemployment')) {
+            document.getElementById('Unemployment').textContent = 'Unavailable'
+        }
+        filters = filter('LiteracyRate', document.getElementById('individualcountry').value);
+        url = `https://data360api.worldbank.org/data360/data?${filters}`
+        response = await fetch(url);
+        let { value: value12 } = await response.json();
+        let data12 = value12
+        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+        .slice(-1);
+        document.getElementById('LiteracyRate').textContent = data12[0].OBS_VALUE
+        if (!document.getElementById('LiteracyRate')) {
+            document.getElementById('LiteracyRate').textContent = 'Unavailable'
+        }
+
+        filters = filter('InfantMortalityRate', document.getElementById('individualcountry').value);
+        url = `https://data360api.worldbank.org/data360/data?${filters}`
+        response = await fetch(url);
+        let { value: value13 } = await response.json();
+        let data13 = value13
+        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+        .slice(-1);
+        document.getElementById('InfantMortalityRate').textContent = data13[0].OBS_VALUE
+        if (!document.getElementById('InfantMortalityRate')) {
+            document.getElementById('InfantMortalityRate').textContent = 'Unavailable'
+        }
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}       
