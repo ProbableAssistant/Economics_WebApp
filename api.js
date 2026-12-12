@@ -269,7 +269,7 @@ async function Population_API() {
         if (document.getElementById('stat').value === 'GDPRate') {
             data=value
             .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-            .slice(-11);
+            
             /*
             let previousdata;
             let rate;
@@ -289,7 +289,7 @@ async function Population_API() {
         } else {
             data = value
             .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-            .slice(-10);
+        
         }
         
         
@@ -298,21 +298,25 @@ async function Population_API() {
        // }
         data = value
         .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-10);
+        
         let value_chart;
         const existing_chart = Chart.getChart('test_graph');
         if (existing_chart) {
             existing_chart.destroy();
         }
         const html_chart = document.getElementById('test_graph');
+        const period = document.getElementById('period').value;
+        const custom_period_data = data.slice(-period);
+        const data_values = custom_period_data.map(item => item.OBS_VALUE);
+        const time_period = custom_period_data.map(item => item.TIME_PERIOD);
         
         value_chart = new Chart(html_chart, {
             type: 'line',
             data: {
-                labels: [data[0].TIME_PERIOD, data[1].TIME_PERIOD,data[2].TIME_PERIOD,data[3].TIME_PERIOD,data[4].TIME_PERIOD,data[5].TIME_PERIOD,data[6].TIME_PERIOD,data[7].TIME_PERIOD,data[8].TIME_PERIOD,data[9].TIME_PERIOD],
+                labels: time_period,
                 datasets: [{
                     label: document.getElementById('country').value + "'s " + document.getElementById('stat').value, 
-                    data: [data[0].OBS_VALUE,data[1].OBS_VALUE,data[2].OBS_VALUE,data[3].OBS_VALUE,data[4].OBS_VALUE,data[5].OBS_VALUE,data[6].OBS_VALUE,data[7].OBS_VALUE,data[8].OBS_VALUE,data[9].OBS_VALUE],
+                    data: data_values,
                     borderWidth: 1
                 }]
             },
