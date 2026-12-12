@@ -235,7 +235,7 @@ async function downloader() {
 for (const country of countries) {
 const filters = new URLSearchParams({
     DATABASE_ID: 'WB_WDI',
-    INDICATOR: 'WB_WDI_EN_GHG_CO2_PC_CE_AR5',
+    INDICATOR: 'WB_WDI_NY_GDP_MKTP_KD_ZG',
     REF_AREA: iso_translator[country]
 })
 const response = await fetch(`https://data360api.worldbank.org/data360/data?${filters}`);
@@ -262,7 +262,7 @@ await sleep(1800);
 }
 
 const jsonfile = JSON.stringify(set,null,2)
-fs.writeFileSync('./Data/EmissionsPerCapita_JSON.json', jsonfile)
+fs.writeFileSync('./Data/GDP_Rate_JSON.json', jsonfile)
 console.log('DONE');
 
 
