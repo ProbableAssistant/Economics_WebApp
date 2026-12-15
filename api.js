@@ -249,12 +249,48 @@ const stat_translator = {
     InterestRate: 'WB_WDI_FR_INR_RINR',
     SanitationRate: 'WB_WDI_SH_STA_BASS_ZS',
     PopulationDensity: 'WB_WDI_EN_POP_DNST',
-    
+    GINI: 'WB_WDI_SI_POV_GINI',
+    ExportsToGDP: 'WB_WDI_NE_EXP_GNFS_ZS',
+    ImportsToGDP: 'WB_WDI_NE_IMP_GNFS_ZS',
+    TaxToGDP: 'WB_WDI_GC_TAX_TOTL_GD_ZS',  
+}
+const database_translater = {
+    Population: 'WB_WDI',
+    LifeExpectancy: 'WB_WDI',
+    GDP: 'WB_WDI',
+    Inflation: 'WB_WDI',
+    Electricity: 'WB_WDI',
+    EmissionsPerCapita: 'WB_WDI',
+    Internet: 'WB_WDI',
+    DebtPercentage: 'WB_WDI',
+    Unemployment: 'WB_WDI',
+    GDPRate: 'WB_WDI',
+    PopulationGrowthRate: 'WB_WDI',
+    GDPPerCapita: 'WB_WDI',
+    LiteracyRate: 'WB_WDI',
+    InfantMortalityRate: 'WB_WDI',
+    UrbanPopulationPercent: 'WB_WDI',
+    LabourForceParticipationRate: 'WB_WDI',
+    EnergyUsePerCapita: 'WB_WDI',
+    FertilityRate: 'WB_WDI',
+    TotalReserves: 'WB_WDI',
+    Exports: 'WB_WDI',
+    Imports: 'WB_WDI',
+    GNI: 'WB_WDI',
+    GNIPerCapita: 'WB_WDI',
+    SavingsPercent: 'WB_WDI',
+    InterestRate: 'WB_WDI',
+    SanitationRate: 'WB_WDI',
+    PopulationDensity: 'WB_WDI',
+    GINI: 'WB_WDI',
+    ExportsToGDP: 'WB_WDI',
+    ImportsToGDP: 'WB_WDI',
+    TaxToGDP: 'WB_WDI',
 }
 async function Population_API() {
     
     const filters = new URLSearchParams({
-        DATABASE_ID: 'WB_WDI',
+        DATABASE_ID: database_translater[document.getElementById('stat').value],
         INDICATOR: stat_translator[document.getElementById('stat').value],
         REF_AREA: iso_translator[document.getElementById('country').value]
         
