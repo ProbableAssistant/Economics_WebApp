@@ -8,3 +8,5 @@ serve
 Stuff that could eventually be included: 
 Individual pages for each country with stats ect. 
 Comparison for stats between countries.
+
+Added github pages functionality
