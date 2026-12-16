@@ -246,13 +246,14 @@ const stat_translator = {
     GNI: 'WB_WDI_NY_GNP_MKTP_CD',
     GNIPerCapita: 'WB_WDI_NY_GNP_PCAP_CD',
     SavingsPercent: 'WB_WDI_NY_GNS_ICTR_ZS',
-    InterestRate: 'WB_WDI_FR_INR_RINR',
+    RealInterestRate: 'WB_WDI_FR_INR_RINR',
     SanitationRate: 'WB_WDI_SH_STA_BASS_ZS',
     PopulationDensity: 'WB_WDI_EN_POP_DNST',
     GINI: 'WB_WDI_SI_POV_GINI',
     ExportsToGDP: 'WB_WDI_NE_EXP_GNFS_ZS',
     ImportsToGDP: 'WB_WDI_NE_IMP_GNFS_ZS',
     TaxToGDP: 'WB_WDI_GC_TAX_TOTL_GD_ZS',  
+    HealthToGDP: 'WB_WDI_SH_XPD_CHEX_GD_ZS',
 }
 const database_translater = {
     Population: 'WB_WDI',
@@ -295,16 +296,39 @@ async function Population_API() {
         REF_AREA: iso_translator[document.getElementById('country').value]
         
     });
+               
     if ((document.getElementById('country').value in  iso_translator) && (document.getElementById('stat').value in stat_translator))  {
         document.getElementById('iserror').textContent = '';
-        const url = `https://data360api.worldbank.org/data360/data?${filters}`
+        let data;
+        if (document.getElementById('Offline').checked) {
+            console.log('Checked');
+            const input = document.getElementById('Filesr')
+            console.log(input.type, input.files, input.value)
+            const files = Array.from(input.files)
+            const uploaddata = await Promise.all(
+                files.map(async (file) => {
+                    const text = await file.text();
+                    return {
+                        name: file.name,
+                        data: JSON.parse(text)
+                    }
+                }
+                )
+                )
+                console.log(uploaddata)
+            const indicator_file = uploaddata.find(f => f.name.includes(document.getElementById('stat').value));
+            const country_file = indicator_file.data[document.getElementById('country').value];
+            data = Object.entries(country_file)
+            .map(([year, val]) => ({
+                TIME_PERIOD: year,
+                OBS_VALUE: val
+            }))        
+            
+        } else {
+        console.log('Unchecked');
+        const url = `https://data360api.worldbank.org/data360/data?${filters}`;
         const response = await fetch(url);
         const { value } = await response.json();
-        let data;
-        if (document.getElementById('stat').value === 'GDPRate') {
-            data=value
-            .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-            
             /*
             let previousdata;
             let rate;
@@ -321,19 +345,16 @@ async function Population_API() {
             }
             data.shift();
             */
-        } else {
-            data = value
-            .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
+        data = value
+        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
         
-        }
         
         
         //for (let i = 0; i<5; i++) {
         //console.log(data[i].OBS_VALUE);
        // }
-        data = value
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
         
+    }
         let value_chart;
         const existing_chart = Chart.getChart('test_graph');
         if (existing_chart) {
