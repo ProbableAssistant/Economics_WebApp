@@ -316,7 +316,7 @@ async function Population_API() {
                 )
                 )
                 console.log(uploaddata)
-            const indicator_file = uploaddata.find(f => f.name.includes(document.getElementById('stat').value));
+            const indicator_file = uploaddata.find(f => f.name === (document.getElementById('stat').value + '.json'));
             const country_file = indicator_file.data[document.getElementById('country').value];
             data = Object.entries(country_file)
             .map(([year, val]) => ({
