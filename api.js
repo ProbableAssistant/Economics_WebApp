@@ -1,3 +1,6 @@
+function back() {
+    window.location.href = 'Home.html';
+}
 const iso_translator = {
     Aruba: 'ABW',
     Afghanistan: 'AFG',
@@ -238,7 +241,6 @@ const stat_translator = {
     UrbanPopulationPercent: 'WB_WDI_SP_URB_TOTL_IN_ZS',
     LabourForceParticipationRate: 'WB_WDI_SL_TLF_CACT_ZS',
     EnergyUsePerCapita: 'WB_WDI_EG_USE_PCAP_KG_OE',
-    CorruptionRate: 'WB_WDI_CC_EST',
     FertilityRate: 'WB_WDI_SP_DYN_TFRT_IN',
     TotalReserves: 'WB_WDI_FI_RES_TOTL_CD',
     Exports: 'WB_WDI_NE_EXP_GNFS_CD',
@@ -280,13 +282,14 @@ const database_translater = {
     GNI: 'WB_WDI',
     GNIPerCapita: 'WB_WDI',
     SavingsPercent: 'WB_WDI',
-    InterestRate: 'WB_WDI',
+    RealInterestRate: 'WB_WDI',
     SanitationRate: 'WB_WDI',
     PopulationDensity: 'WB_WDI',
     GINI: 'WB_WDI',
     ExportsToGDP: 'WB_WDI',
     ImportsToGDP: 'WB_WDI',
     TaxToGDP: 'WB_WDI',
+    HealthToGDP: 'WB_WDI',
 }
 async function Population_API() {
     

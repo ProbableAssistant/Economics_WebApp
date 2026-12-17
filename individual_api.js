@@ -1,3 +1,7 @@
+function back() {
+    window.location.href = 'Home.html';
+}
+
 async function individual_country() {
 
 }
@@ -29,7 +33,7 @@ function filter(indicator,country) {
     GNI: 'WB_WDI_NY_GNP_MKTP_CD',
     GNIPerCapita: 'WB_WDI_NY_GNP_PCAP_CD',
     SavingsPercent: 'WB_WDI_NY_GNS_ICTR_ZS',
-    InterestRate: 'WB_WDI_FR_INR_RINR',
+    RealInterestRate: 'WB_WDI_FR_INR_RINR',
     SanitationRate: 'WB_WDI_SH_STA_BASS_ZS',
     PopulationDensity: 'WB_WDI_EN_POP_DNST',
     }
@@ -252,7 +256,7 @@ function filter(indicator,country) {
         Zimbabwe:'ZWE',
         Kosovo:'XKX',
         ChannelIslands:'CHI',
-n    }
+    }
     const returner = new URLSearchParams({
         DATABASE_ID: 'WB_WDI',
         INDICATOR: indicators[indicator],
@@ -261,182 +265,289 @@ n    }
     })
     return returner
 }
-async function test() {      
-        let filters = filter('Population', document.getElementById('individualcountry').value);
-        let url = `https://data360api.worldbank.org/data360/data?${filters}`;
-        let response = await fetch(url);
-        let { value } = await response.json();
-        let data = value
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-1);
-        document.getElementById('Population').textContent = data[0].OBS_VALUE;
-
-        filters = filter('PopulationGrowthRate', document.getElementById('individualcountry').value);
-        url = `https://data360api.worldbank.org/data360/data?${filters}`
-        response = await fetch(url);
-        let { value: value10 } = await response.json();
-        let data10 = value10
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-1);
-        document.getElementById('PopulationGrowthRate').textContent = data10[0].OBS_VALUE
-        if (!document.getElementById('PopulationGrowthRate')) {
+async function test() {  
+        const input = document.getElementById('filer')
+            const files = Array.from(input.files)
+            const uploaddata = await Promise.all(
+                files.map(async (file) => {
+                    const text = await file.text();
+                    return {
+                        name: file.name,
+                        data: JSON.parse(text)
+                    }
+                }
+                )
+                )
+        let indicator_file = uploaddata.find(f => f.name === 'Population' + '.json');
+        let country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('Population').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('Population').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('Population').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'PopulationGrowthRate' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('PopulationGrowthRate').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('PopulationGrowthRate').textContent = Object.values(country_file).at(-2);
+        } else {
             document.getElementById('PopulationGrowthRate').textContent = 'Unavailable'
         }
-        filters = filter('LifeExpectancy', document.getElementById('individualcountry').value);
-        url = `https://data360api.worldbank.org/data360/data?${filters}`
-        response = await fetch(url);
-        let { value: value1 } = await response.json();
-        let data1 = value1
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-1);
-        document.getElementById('LifeExpectancy').textContent = data1[0].OBS_VALUE
-        if (!document.getElementById('LifeExpectancy')) {
+        indicator_file = uploaddata.find(f => f.name === 'PopulationDensity' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('PopulationDensity').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('PopulationDensity').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('PopulationDensity').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'LifeExpectancy' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('LifeExpectancy').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('LifeExpectancy').textContent = Object.values(country_file).at(-2);
+        } else {
             document.getElementById('LifeExpectancy').textContent = 'Unavailable'
         }
-        filters = filter('Inflation', document.getElementById('individualcountry').value);
-        url = `https://data360api.worldbank.org/data360/data?${filters}`
-        response = await fetch(url);
-        let { value: value2 } = await response.json();
-        let data2 = value2
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-1);
-        document.getElementById('Inflation').textContent = data2[0].OBS_VALUE
-        if (!document.getElementById('Inflation')) {
+        indicator_file = uploaddata.find(f => f.name === 'Inflation' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('Inflation').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('Inflation').textContent = Object.values(country_file).at(-2);
+        } else {
             document.getElementById('Inflation').textContent = 'Unavailable'
         }
-        filters = filter('GDPRate', document.getElementById('individualcountry').value);
-        url = `https://data360api.worldbank.org/data360/data?${filters}`
-        response = await fetch(url);
-        let { value: value3 } = await response.json();
-        let data3 = value3
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-1);
-        document.getElementById('GDPRate').textContent = data3[0].OBS_VALUE
-        if (!document.getElementById('GDPRate')) {
+        indicator_file = uploaddata.find(f => f.name === 'GDPRate' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('GDPRate').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('GDPRate').textContent = Object.values(country_file).at(-2);
+        } else {
             document.getElementById('GDPRate').textContent = 'Unavailable'
         }
-        filters = filter('GDP', document.getElementById('individualcountry').value);
-        url = `https://data360api.worldbank.org/data360/data?${filters}`
-        response = await fetch(url);
-        let { value: value4 } = await response.json();
-        let data4 = value4
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-1);
-        document.getElementById('GDP').textContent = data4[0].OBS_VALUE
-        if (!document.getElementById('GDP')) {
+        indicator_file = uploaddata.find(f => f.name === 'GDP' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('GDP').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('GDP').textContent = Object.values(country_file).at(-2);
+        } else {
             document.getElementById('GDP').textContent = 'Unavailable'
         }
-        filters = filter('GDPPerCapita', document.getElementById('individualcountry').value);
-        url = `https://data360api.worldbank.org/data360/data?${filters}`
-        response = await fetch(url);
-        let { value: value11 } = await response.json();
-        let data11 = value11
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-1);
-        document.getElementById('GDPPerCapita').textContent = data11[0].OBS_VALUE
-        if (!document.getElementById('GDPPerCapita')) {
+        indicator_file = uploaddata.find(f => f.name === 'GDPPerCapita' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('GDPPerCapita').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('GDPPerCapita').textContent = Object.values(country_file).at(-2);
+        } else {
             document.getElementById('GDPPerCapita').textContent = 'Unavailable'
         }
-        filters = filter('Electricity', document.getElementById('individualcountry').value);
-        url = `https://data360api.worldbank.org/data360/data?${filters}`
-        response = await fetch(url);
-        let { value: value5 } = await response.json();
-        let data5 = value5
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-1);
-        document.getElementById('Electricity').textContent = data5[0].OBS_VALUE
-        if (!document.getElementById('Electricity')) {
+        indicator_file = uploaddata.find(f => f.name === 'Electricity' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('Electricity').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('Electricity').textContent = Object.values(country_file).at(-2);
+        } else {
             document.getElementById('Electricity').textContent = 'Unavailable'
         }
-        filters = filter('EmissionsPerCapita', document.getElementById('individualcountry').value);
-        url = `https://data360api.worldbank.org/data360/data?${filters}`
-        response = await fetch(url);
-        let { value: value6 } = await response.json();
-        let data6 = value6
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-1);
-        document.getElementById('EmissionsPerCapita').textContent = data6[0].OBS_VALUE
-        if (!document.getElementById('EmmissionsPerCapita')) {
+        indicator_file = uploaddata.find(f => f.name === 'EmissionsPerCapita' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('EmissionsPerCapita').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('EmissionsPerCapita').textContent = Object.values(country_file).at(-2);
+        } else {
             document.getElementById('EmissionsPerCapita').textContent = 'Unavailable'
         }
-        filters = filter('Internet', document.getElementById('individualcountry').value);
-        url = `https://data360api.worldbank.org/data360/data?${filters}`
-        response = await fetch(url);
-        let { value: value7 } = await response.json();
-        let data7 = value7
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-1);
-        document.getElementById('Internet').textContent = data7[0].OBS_VALUE
-        if (!document.getElementById('Internet')) {
+        indicator_file = uploaddata.find(f => f.name === 'Internet' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('Internet').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('Internet').textContent = Object.values(country_file).at(-2);
+        } else {
             document.getElementById('Internet').textContent = 'Unavailable'
         }
-        filters = filter('DebtPercent', document.getElementById('individualcountry').value);
-        url = `https://data360api.worldbank.org/data360/data?${filters}`
-        response = await fetch(url);
-        let { value: value8 } = await response.json();
-        let data8 = value8
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-1);
-        document.getElementById('DebtPercent').textContent = data8[0].OBS_VALUE
-        if (!document.getElementById('DebtPercent')) {
+        indicator_file = uploaddata.find(f => f.name === 'DebtPercent' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('DebtPercent').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('DebtPercent').textContent = Object.values(country_file).at(-2);
+        } else {
             document.getElementById('DebtPercent').textContent = 'Unavailable'
         }
-        filters = filter('Unemployment', document.getElementById('individualcountry').value);
-        url = `https://data360api.worldbank.org/data360/data?${filters}`
-        response = await fetch(url);
-        let { value: value9 } = await response.json();
-        let data9 = value9
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-1);
-        document.getElementById('Unemployment').textContent = data9[0].OBS_VALUE
-        if (!document.getElementById('Unemployment')) {
+        indicator_file = uploaddata.find(f => f.name === 'Unemployment' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('Unemployment').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('Unemployment').textContent = Object.values(country_file).at(-2);
+        } else {
             document.getElementById('Unemployment').textContent = 'Unavailable'
         }
-        filters = filter('LiteracyRate', document.getElementById('individualcountry').value);
-        url = `https://data360api.worldbank.org/data360/data?${filters}`
-        response = await fetch(url);
-        let { value: value12 } = await response.json();
-        let data12 = value12
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-1);
-        document.getElementById('LiteracyRate').textContent = data12[0].OBS_VALUE
-        if (!document.getElementById('LiteracyRate')) {
+        indicator_file = uploaddata.find(f => f.name === 'LiteracyRate' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('LiteracyRate').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('LiteracyRate').textContent = Object.values(country_file).at(-2);
+        } else {
             document.getElementById('LiteracyRate').textContent = 'Unavailable'
         }
-
-        filters = filter('InfantMortalityRate', document.getElementById('individualcountry').value);
-        url = `https://data360api.worldbank.org/data360/data?${filters}`
-        response = await fetch(url);
-        let { value: value13 } = await response.json();
-        let data13 = value13
-        .sort((a, b) => Number(a.TIME_PERIOD) - Number(b.TIME_PERIOD))
-        .slice(-1);
-        document.getElementById('InfantMortalityRate').textContent = data13[0].OBS_VALUE
-        if (!document.getElementById('InfantMortalityRate')) {
+        indicator_file = uploaddata.find(f => f.name === 'InfantMortalityRate' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('InfantMortalityRate').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('InfantMortalityRate').textContent = Object.values(country_file).at(-2);
+        } else {
             document.getElementById('InfantMortalityRate').textContent = 'Unavailable'
         }
-
-        
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        indicator_file = uploaddata.find(f => f.name === 'UrbanPopulationPercent' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('UrbanPopulationPercent').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('UrbanPopulationPercent').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('UrbanPopulationPercent').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'LabourForceParticipationRate' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('LabourForceParticipationRate').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('LabourForceParticipationRate').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('LabourForceParticipationRate').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'EnergyUsePerCapita' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('EnergyUsePerCapita').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('EnergyUsePerCapita').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('EnergyUsePerCapita').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'FertilityRate' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('FertilityRate').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('FertilityRate').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('FertilityRate').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'TotalReserves' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('TotalReserves').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('TotalReserves').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('TotalReserves').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'Exports' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('Exports').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('Exports').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('Exports').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'ExportsToGDP' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('ExportsToGDP').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('ExportsToGDP').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('ExportsToGDP').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'Imports' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('Imports').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('Imports').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('Imports').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'ImportsToGDP' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('ImportsToGDP').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('ImportsToGDP').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('ImportsToGDP').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'GNI' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('GNI').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('GNI').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('GNI').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'GNIPerCapita' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('GNIPerCapita').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('GNIPerCapita').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('GNIPerCapita').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'SavingsPercent' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('SavingsPercent').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('SavingsPercent').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('SavingsPercent').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'RealInterestRate' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('RealInterestRate').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('RealInterestRate').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('RealInterestRate').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'SanitationRate' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('SanitationRate').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('SanitationRate').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('SanitationRate').textContent = 'Unavailable'
+        }
+        indicator_file = uploaddata.find(f => f.name === 'GINI' + '.json');
+        country_file = indicator_file.data[document.getElementById('individualcountry').value];
+        if (Object.values(country_file).at(-1) !== null) {
+            document.getElementById('GINI').textContent = Object.values(country_file).at(-1);
+        } else if (Object.values(country_file).at(-2) !== null) {
+            document.getElementById('GINI').textContent = Object.values(country_file).at(-2);
+        } else {
+            document.getElementById('GINI').textContent = 'Unavailable'
+        }
 
 
 }       
