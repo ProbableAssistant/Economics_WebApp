@@ -325,7 +325,17 @@ async function Population_API() {
             .map(([year, val]) => ({
                 TIME_PERIOD: year,
                 OBS_VALUE: val
-            }))        
+            }))
+            const indicator_file1 = uploaddata.find(f => f.name === (document.getElementById('stat1').value + '.json'));
+            const country_file1 = indicator_file1.data[document.getElementById('country1').value];
+            if (!(document.getElementById('country1').value === '' || document.getElementById('stat1').value === '')) {
+                data1 = Object.entries(country_file1)
+                .map(([year, val]) => ({
+                TIME_PERIOD: year,
+                OBS_VALUE: val
+            }))
+            }
+                    
             
         } else {
         console.log('Unchecked');
@@ -365,11 +375,37 @@ async function Population_API() {
         }
         const html_chart = document.getElementById('test_graph');
         const period = document.getElementById('period').value;
+
         const custom_period_data = data.slice(-period);
         const data_values = custom_period_data.map(item => item.OBS_VALUE);
         const time_period = custom_period_data.map(item => item.TIME_PERIOD);
-        
-        value_chart = new Chart(html_chart, {
+        if (!(document.getElementById('country1').value === '' || document.getElementById('stat1').value === '')) {
+            const custom_period_data1 = data1.slice(-period);
+            const data_values1 = custom_period_data1.map(item => item.OBS_VALUE);
+            value_chart = new Chart(html_chart, {
+            type: 'line',
+            data: {
+                labels: time_period,
+                datasets: [{
+                    label: document.getElementById('country').value + "'s " + document.getElementById('stat').value, 
+                    data: data_values,
+                    borderWidth: 1
+                },{
+                    label: document.getElementById('country1').value +"'s " + document.getElementById('stat1').value,
+                    data: data_values1,
+                    borderWidth: 1
+                }
+            
+            ]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true}
+                }
+            }
+        });
+        } else {
+            value_chart = new Chart(html_chart, {
             type: 'line',
             data: {
                 labels: time_period,
@@ -385,6 +421,10 @@ async function Population_API() {
                 }
             }
         });
+        }
+        
+
+        
 } else {
     document.getElementById('iserror').textContent = 'Invalid Input';
 }
