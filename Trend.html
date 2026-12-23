@@ -10,27 +10,27 @@
 </head>
 <body>
     <button onclick="back()">Back</button>
+    <h1 id="Title">Trends</h1>
     <div id="sidetext">
-    <input id="Offline" type="checkbox">
-    <input id="Filesr" type="file" accept=".json" multiple>
-    <h2>Country</h1>
-    <input type="text" id="country">
-    <input type="text" id="country1">
-    <h2>Stat</h2>
-    <input type="text" id="stat">
-    <input type="text" id="stat1">
-    <h2>Period</h2>
-    <input type="number" id="period">
-    <button type="button" onclick="Population_API()" >Click to test api</button>
-    <erorr id="iserror"></erorr>
-    <h5>These are the possible stats:
-        Population, LifeExpectancy, GDP ,Inflation, Electricity, EmissionsPerCapita, Internet, DebtPercentOfGDP, Unemployment, GDPRate, PopulationGrowthRate, GDPPerCapita, LiteracyRate, InfantMortalityRate, UrbanPopulationPercent, LabourForceParticipationRate, EnergyUsePerCapita, FertilityRate, TotalReserves, Exports, Imports,GNI, GNIPerCapita, SavingsPercent, InterestRate, SanitationRate, PopulationDensity, GINI, ExportsToGDP, ImportsToGDP, TaxToGDP
-        
-        
-        
-    </h5>
+        <input id="Offline" type="checkbox">
+        <input id="Filesr" type="file" accept=".json" multiple>
+        <h2>Country</h1>
+        <input type="text" id="country">
+        <h5>Country 2 (Optional)</h5>
+        <input type="text" id="country1">
+        <h2>Stat</h2>
+        <input type="text" id="stat">
+        <h5>Stat 2 (Optional)</h5>
+        <input type="text" id="stat1">
+        <h2>Period</h2>
+        <input type="number" id="period">
+        <button type="button" onclick="Population_API()" >Click to test api</button>
+        <erorr id="iserror"></erorr>
+        <h5>These are the possible stats:
+            Population, LifeExpectancy, GDP ,Inflation, Electricity, EmissionsPerCapita, Internet, DebtPercentOfGDP, Unemployment, GDPRate, PopulationGrowthRate, GDPPerCapita, LiteracyRate, InfantMortalityRate, UrbanPopulationPercent, LabourForceParticipationRate, EnergyUsePerCapita, FertilityRate, TotalReserves, Exports, Imports,GNI, GNIPerCapita, SavingsPercent, InterestRate, SanitationRate, PopulationDensity, GINI, ExportsToGDP, ImportsToGDP, TaxToGDP
+        </h5>
     </div>
-    <div id="charter">
+    <div id="graph">
         <canvas id="test_graph"></canvas>
     </div>
 </body>
